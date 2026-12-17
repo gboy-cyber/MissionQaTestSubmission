@@ -21,157 +21,112 @@ public class StepDefinition {
 
 	private Response response;
 
-	private UserService userService =
-	        new UserService();
+	private UserService userService = new UserService();
 
-	private LoginService loginService =
-	        new LoginService();
+	private LoginService loginService = new LoginService();
 
-	private List<Integer> allUserIds =
-	        new ArrayList<>();
+	private List<Integer> allUserIds = new ArrayList<>();
 
-    @Given("^I get the default list of users for on 1st page$")
-    public void iGetTheDefaultListofusers() {
-        
-    	response = userService.getAllUsers(1);
+	@Given("^I get the default list of users for on 1st page$")
+	public void iGetTheDefaultListofusers() {
 
-    }
+		response = userService.getAllUsers(1);
 
-    @When("I get the list of all users within every page")
-    public void iGetTheListOfAllUsers() {
-    	int totalPages =response.jsonPath().getInt("total_pages");
-    	allUserIds.clear();
-        for (int page = 1;page <= totalPages; page++) {
+	}
 
-               Response pageResponse = userService.getAllUsers(page);
+	@When("I get the list of all users within every page")
+	public void iGetTheListOfAllUsers() {
+		int totalPages = response.jsonPath().getInt("total_pages");
+		allUserIds.clear();
+		for (int page = 1; page <= totalPages; page++) {
 
-               allUserIds.addAll( pageResponse.jsonPath().getList("data.id"));
-        }
-    }
+			Response pageResponse = userService.getAllUsers(page);
 
-    @Then("I should see total users count equals the number of user ids")
-    public void iShouldMatchTotalCount() {
-        int totalUsers =
-                response.jsonPath()
-                        .getInt("total");
+			allUserIds.addAll(pageResponse.jsonPath().getList("data.id"));
+		}
+	}
 
-        Assert.assertEquals(
-                allUserIds.size(),
-                totalUsers);
+	@Then("I should see total users count equals the number of user ids")
+	public void iShouldMatchTotalCount() {
+		int totalUsers = response.jsonPath().getInt("total");
 
-    }
+		Assert.assertEquals(allUserIds.size(), totalUsers);
 
-    @Given("I make a search for user (.*)")
-    public void iMakeASearchForUser(String sUserID) {
-        response =
-                userService.getUser(
-                        Integer.parseInt(sUserID));
+	}
 
-    }
+	@Given("I make a search for user (.*)")
+	public void iMakeASearchForUser(String sUserID) {
+		response = userService.getUser(Integer.parseInt(sUserID));
 
-    @Then("I should see the following user data")
-    public void IShouldSeeFollowingUserData(DataTable dt) {
-        Map<String,String> expected =
-                dt.asMaps(
-                        String.class,
-                        String.class)
-                  .get(0);
+	}
 
-        Assert.assertEquals(
-                response.jsonPath()
-                        .getString("data.first_name"),
-                expected.get("first_name"));
+	@Then("I should see the following user data")
+	public void IShouldSeeFollowingUserData(DataTable dt) {
+		Map<String, String> expected = dt.asMaps(String.class, String.class).get(0);
 
-        Assert.assertEquals(
-                response.jsonPath()
-                        .getString("data.email"),
-                expected.get("email"));
-    }
+		Assert.assertEquals(response.jsonPath().getString("data.first_name"), expected.get("first_name"));
 
-    @Then("I receive error code (.*) in response")
-    public void iReceiveErrorCodeInResponse(int responseCode) {
-    	
-        Assert.assertEquals(
-                response.getStatusCode(),
-                responseCode);
+		Assert.assertEquals(response.jsonPath().getString("data.email"), expected.get("email"));
+	}
 
-    }
+	@Then("I receive error code (.*) in response")
+	public void iReceiveErrorCodeInResponse(int responseCode) {
 
-    @Given("I create a user with following (.*) (.*)")
-    public void iCreateUserWithFollowing(String sUsername, String sJob) {
-    	
-        response =
-                userService.createUser( sUsername, sJob);
-    }
+		Assert.assertEquals(response.getStatusCode(), responseCode);
 
-    @Then("response should contain the following data")
-    public void iReceiveErrorCodeInResponse(DataTable dt) {
-        Assert.assertNotNull(
-                response.jsonPath().get("id"));
+	}
 
-        Assert.assertNotNull(
-                response.jsonPath().get("createdAt"));
+	@Given("I create a user with following (.*) (.*)")
+	public void iCreateUserWithFollowing(String sUsername, String sJob) {
 
-        Assert.assertNotNull(
-                response.jsonPath().get("name"));
+		response = userService.createUser(sUsername, sJob);
+	}
 
-        Assert.assertNotNull(
-                response.jsonPath().get("job"));
+	@Then("response should contain the following data")
+	public void iReceiveErrorCodeInResponse(DataTable dt) {
+		Assert.assertNotNull(response.jsonPath().get("id"));
 
-    }
+		Assert.assertNotNull(response.jsonPath().get("createdAt"));
 
-    @Given("I login unsuccessfully with the following data")
-    public void iLoginSuccesfullyWithFollowingData(DataTable dt) {
-        Map<String,String> row =
-                dt.asMaps(
-                        String.class,
-                        String.class)
-                  .get(0);
+		Assert.assertNotNull(response.jsonPath().get("name"));
 
-        response =
-                loginService.login(
-                        row.get("Email"),
-                        row.get("Password"));
+		Assert.assertNotNull(response.jsonPath().get("job"));
 
-    }
+	}
 
-    @Given("^I wait for the user list to load$")
-    public void iWaitForUserListToLoad() {
-        response =
-                userService.getDelayedUsers();
-    }
+	@Given("I login unsuccessfully with the following data")
+	public void iLoginSuccesfullyWithFollowingData(DataTable dt) {
+		Map<String, String> row = dt.asMaps(String.class, String.class).get(0);
 
-    @Then("I should see that every user has a unique id")
-    public void iShouldSeeThatEveryUserHasAUniqueID() {
+		response = loginService.login(row.get("Email"), row.get("Password"));
 
-        // Please not that we need to check all values are unique in the list.
-        List<Integer> ids =
-                response.jsonPath()
-                        .getList("data.id");
+	}
 
-        Set<Integer> uniqueIds =
-                new HashSet<>(ids);
+	@Given("^I wait for the user list to load$")
+	public void iWaitForUserListToLoad() {
+		response = userService.getDelayedUsers();
+	}
 
-        Assert.assertEquals(
-                ids.size(),
-                uniqueIds.size());
-    }
+	@Then("I should see that every user has a unique id")
+	public void iShouldSeeThatEveryUserHasAUniqueID() {
 
-    @Then("^I should get a response code of (\\d+)$")
-    public void iShouldGetAResponseCodeOf(int responseCode) {
-        Assert.assertEquals(
-                response.getStatusCode(),
-                responseCode);
-    }
+		// Please not that we need to check all values are unique in the list.
+		List<Integer> ids = response.jsonPath().getList("data.id");
 
-    @And("^I should see the following response message:$")
-    public void iShouldSeeTheFollowingResponseMessage(DataTable dt) {
-    	String actualError =
-                response.jsonPath()
-                        .getString("error");
+		Set<Integer> uniqueIds = new HashSet<>(ids);
 
-        Assert.assertEquals(
-                actualError,
-                "Missing password");
-    }
+		Assert.assertEquals(ids.size(), uniqueIds.size());
+	}
+
+	@Then("^I should get a response code of (\\d+)$")
+	public void iShouldGetAResponseCodeOf(int responseCode) {
+		Assert.assertEquals(response.getStatusCode(), responseCode);
+	}
+
+	@And("^I should see the following response message:$")
+	public void iShouldSeeTheFollowingResponseMessage(DataTable dt) {
+		String actualError = response.jsonPath().getString("error");
+
+		Assert.assertEquals(actualError, "Missing password");
+	}
 }
