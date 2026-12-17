@@ -1,4 +1,4 @@
-package mission;
+package pages;
 
 import org.openqa.selenium.support.PageFactory;
 

@@ -5,6 +5,8 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Properties;
 
+import pages.BasePage;
+
 public class LoadProp extends BasePage {
 
     static Properties prop;

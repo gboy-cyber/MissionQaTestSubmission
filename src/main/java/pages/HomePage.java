@@ -1,4 +1,6 @@
-package mission;
+package pages;
+
+import mission.LoadProp;
 
 public class HomePage extends BasePage {
 

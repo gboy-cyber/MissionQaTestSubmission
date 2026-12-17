@@ -10,8 +10,8 @@ import org.testng.annotations.Test;
 
 @CucumberOptions(
         features = ".",
-        glue = {"AutomationTest.mission"},
-        tags = {},
+        glue = {"mission","stepDefinitions"},
+        tags = {"@UI"},
         format = {
                 "pretty",
                 "html:test-output/cucumber-reports/cucumber-pretty",
