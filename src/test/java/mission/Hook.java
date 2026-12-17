@@ -36,9 +36,6 @@ public class Hook extends BasePage {
 
 	@After("@UI")
 	public void screenshot(Scenario scenario) {
-		System.out.println("Scenario: " + scenario.getName()
-        + " | Status: " + scenario.getStatus()
-        + " | isFailed: " + scenario.isFailed());
 		try {
 			if (driver != null && scenario.isFailed()) {
 				TakesScreenshot ts = (TakesScreenshot) driver;

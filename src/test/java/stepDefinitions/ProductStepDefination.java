@@ -7,7 +7,6 @@ import org.testng.Assert;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.Given;
 import mission.iniClass;
-import pages.ProductPage;
 
 public class ProductStepDefination {
 
